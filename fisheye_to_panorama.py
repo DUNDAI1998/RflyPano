@@ -115,7 +115,8 @@ def load_uav_rotation(label_dir, timestamp):
     label_path = os.path.join(label_dir, f"label_{timestamp}.txt")
     with open(label_path, 'r') as f:
         tokens = list(map(float, f.read().strip().split()))
-    roll, pitch, yaw = np.deg2rad(tokens[4:7])  # Assuming degree input
+    # RflySim labels store velocity in columns 5–7 and Euler angles in radians in columns 8–10.
+    roll, pitch, yaw = tokens[7:10]
     return R.from_euler('xyz', [roll, pitch, yaw]).as_matrix()
 
 def process_groups(image_dir, output_dir, pano_size=(1280, 640)):
